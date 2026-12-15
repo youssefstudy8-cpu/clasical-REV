@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quick Formula Summary - مراجعة الكيمياء التحليلية</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+    background-color: #e9eef2;
+    color: #1f2937;
+    line-height: 1.7;
+    padding: 20px;
+  }
+
+  .page {
+    background: #ffffff;
+    max-width: 900px;
+    margin: 0 auto 30px auto;
+    padding: 45px 55px 35px 55px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    border-radius: 4px;
+    position: relative;
+    min-height: 1120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .content {
+    flex: 1;
+  }
+
+  p, li {
+    font-size: 14.5px;
+    color: #222;
+    margin-bottom: 8px;
+  }
+
+  ul.sub-list {
+    list-style-type: circle;
+    margin-right: 35px;
+    margin-bottom: 10px;
+  }
+
+  ul.sub-list li {
+    margin-bottom: 4px;
+  }
+
+  .ltr {
+    direction: ltr;
+    display: inline-block;
+    unicode-bidi: isolate;
+  }
+
+  .formula-box {
+    background-color: #f4f7fa;
+    border: 1px solid #cbd5e1;
+    border-right: 4px solid #164e78;
+    padding: 16px 24px;
+    margin: 14px 0 12px 0;
+    direction: ltr;
+    text-align: left;
+    font-family: 'Cambria Math', 'Times New Roman', serif;
+    font-size: 16px;
+    color: #111827;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    vertical-align: middle;
+    text-align: center;
+    margin: 0 3px;
+    font-size: 0.92em;
+    line-height: 1.2;
+  }
+
+  .frac > span:first-child {
+    border-bottom: 1px solid #111827;
+    padding: 0 4px 2px 4px;
+  }
+
+  .frac > span:last-child {
+    padding: 2px 4px 0 4px;
+  }
+
+  .sqrt {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .sqrt-radicand {
+    border-top: 1px solid #111827;
+    padding: 0 3px;
+  }
+
+  h2.section-title {
+    color: #1a6b8a;
+    font-size: 18px;
+    font-weight: 700;
+    margin: 22px 0 12px 0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 22px;
+    font-size: 13.5px;
+  }
+
+  th {
+    background-color: #134a73;
+    color: #ffffff;
+    font-weight: 700;
+    padding: 11px 12px;
+    border: 1px solid #b8c7d4;
+    text-align: center;
+  }
+
+  td {
+    padding: 11px 12px;
+    border: 1px solid #b8c7d4;
+    vertical-align: middle;
+    color: #1f2937;
+  }
+
+  /* Impurities Table Specifics */
+  .impurities-table tr:nth-child(even) td {
+    background-color: #f4f7fa;
+  }
+  .impurities-table tr:nth-child(odd) td {
+    background-color: #ffffff;
+  }
+  .impurities-table td:nth-child(1) {
+    width: 24%;
+    text-align: center;
+    font-weight: 700;
+  }
+  .impurities-table td:nth-child(2) {
+    width: 32%;
+    text-align: center;
+  }
+  .impurities-table td:nth-child(3) {
+    width: 17%;
+    text-align: center;
+  }
+  .impurities-table td:nth-child(4) {
+    width: 27%;
+    text-align: center;
+  }
+
+  /* Formulas Table Specifics */
+  .formulas-table th:first-child {
+    width: 25%;
+    text-align: right;
+  }
+  .formulas-table th:last-child {
+    width: 75%;
+    text-align: left;
+  }
+  .formulas-table tr:nth-child(even) td {
+    background-color: #f4f7fa;
+  }
+  .formulas-table tr:nth-child(odd) td {
+    background-color: #ffffff;
+  }
+  .formulas-table td:first-child {
+    direction: ltr;
+    text-align: left;
+    font-weight: 700;
+    vertical-align: top;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    font-size: 13.5px;
+  }
+  .formulas-table td:last-child {
+    direction: ltr;
+    text-align: left;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    font-size: 13.8px;
+    line-height: 2.1;
+  }
+
+  .pipe {
+    color: #4b5563;
+    margin: 0 7px;
+    font-weight: 400;
+  }
+
+  .page-footer {
+    border-top: 1px solid #cbd5e1;
+    padding-top: 10px;
+    margin-top: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: #64748b;
+  }
+
+  @media print {
+    body {
+      background: #ffffff;
+      padding: 0;
+    }
+    .page {
+      box-shadow: none;
+      margin: 0;
+      page-break-after: always;
+      min-height: auto;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- PAGE 13 OF 14 -->
+  <div class="page">
+    <div class="content">
+      <p><strong>6. التجفيف أو الحرق (<span class="ltr">Drying or Ignition</span>):</strong> للتخلص من الماء والمذيبات وتحويل الراسب لصورة كيميائية ثابتة:</p>
+      <ul class="sub-list">
+        <li><strong>التجفيف (<span class="ltr">Drying</span>):</strong> عند <span class="ltr">120 &ndash; 150 &deg;C</span> في أفران كهربائية (<span class="ltr">Electrical ovens</span>).</li>
+        <li><strong>الحرق (<span class="ltr">Ignition</span>):</strong> عند <span class="ltr">600 &ndash; 1200 &deg;C</span> في أفران الحرق (<span class="ltr">Muffle furnaces</span>) داخل بوتقة (<span class="ltr">Crucible</span>).</li>
+      </ul>
+
+      <p><strong>7. الوزن (<span class="ltr">Weighing</span>):</strong> يُبرد الراسب داخل مجفف (<span class="ltr">Desiccator</span>) يحتوي على مادة ماصة للرطوبة مثل السليكا جل (<span class="ltr">Silica gel</span>) لمنع امتصاص بخار الماء من الجو، وتُكرر خطوة التسخين والتبريد والوزن حتى ثبات الوزن (<span class="ltr">Constant weight</span>).</p>
+
+      <p><strong>8. الحسابات الوزنية (<span class="ltr">Gravimetric Calculations</span>):</strong></p>
+
+      <div class="formula-box">
+        <span>Gravimetric Factor (GF) =</span>
+        <span class="frac"><span>a</span><span>b</span></span>
+        <span>&times;</span>
+        <span class="frac"><span>Fw of analyte</span><span>Fw of precipitate</span></span>
+        <span style="margin: 0 10px;">&rArr;</span>
+        <span>wt of analyte = wt of ppt &times; GF</span>
+      </div>
+
+      <p>حيث <strong class="ltr">a, b</strong> هما المعاملات المولية (<span class="ltr">Stoichiometric coefficients</span>) لموازنة العنصر المشترك بين المادة المجهولة والراسب.</p>
+
+      <h2 class="section-title"><span class="ltr">3. Impurities in Precipitates</span> (أنواع الشوائب في الرواسب)</h2>
+
+      <table class="impurities-table">
+        <thead>
+          <tr>
+            <th>نوع الشائبة (<span class="ltr">Impurity Type</span>)</th>
+            <th>سبب الحدوث</th>
+            <th>تأثيرها على الوزن</th>
+            <th>طرق التغلب عليها</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              1. الإدمصاص السطحي<br>
+              <span class="ltr" style="font-weight: 400;">Surface Adsorption</span>
+            </td>
+            <td>التصاق الأيونات على السطح الخارجي للراسب (شائع في الرواسب الغروية).</td>
+            <td>
+              زيادة الوزن دائماً<br>
+              <strong class="ltr">(+ve error)</strong>
+            </td>
+            <td>الغسيل الجيد (<span class="ltr">Washing</span>) والهضم (<span class="ltr">Digestion</span>).</td>
+          </tr>
+          <tr>
+            <td>
+              2. الاحتجاز الداخلي<br>
+              <span class="ltr" style="font-weight: 400;">Occlusion</span>
+            </td>
+            <td>إضافة عامل الترسيب بسرعة دفعة واحدة فتُحتجز أيونات غريبة داخل بلورات الراسب أثناء نموها.</td>
+            <td>
+              <strong class="ltr">+ve error</strong><br>
+              (وزن أكبر)<br>
+              أو<br>
+              <strong class="ltr">&minus;ve error</strong><br>
+              (وزن أقل)
+            </td>
+            <td>إضافة عامل الترسيب قطرة بقطرة (<span class="ltr">Dropwise</span>) وإعادة الإذابة والترسيب (<span class="ltr">Reprecipitation</span>).</td>
+          </tr>
+          <tr>
+            <td>
+              3. الإحلال المتماثل<br>
+              <span class="ltr" style="font-weight: 400;">Inclusion<br>(Isomorphous replacement)</span>
+            </td>
+            <td>وجود أيونات في المحلول لها نفس شحنة وحجم أيونات الراسب فتحل محلها في الشبكة البلورية.</td>
+            <td>
+              <strong class="ltr">+ve error</strong><br>
+              (وزن أكبر)<br>
+              أو<br>
+              <strong class="ltr">&minus;ve error</strong><br>
+              (وزن أقل)
+            </td>
+            <td>لا يُزال بالغسيل؛ يُعالج بإزالة المتداخلات مسبقاً أو إعادة الإذابة والترسيب.</td>
+          </tr>
+          <tr>
+            <td>
+              4. الترسيب اللاحق<br>
+              <span class="ltr" style="font-weight: 400;">Post-Precipitation</span>
+            </td>
+            <td>تكوّن راسب ثانٍ لشائبة فوق سطح الراسب الأساسي عند تركه لفترة طويلة في المحلول الأم.</td>
+            <td>
+              زيادة الوزن دائماً<br>
+              <strong class="ltr">(+ve error)</strong>
+            </td>
+            <td>الترشيح الفوري وعدم ترك الراسب طويلاً في المحلول الأم.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 class="section-title"><span class="ltr">Quick Formula Summary</span> (ملخص القوانين الشامل)</h2>
+
+      <table class="formulas-table">
+        <thead>
+          <tr>
+            <th>الفصل (<span class="ltr">Chapter</span>)</th>
+            <th>أهم القوانين والعلاقات الرياضية (<span class="ltr">Key Formulas</span>)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Ch 1: Concentration &amp; Titration</td>
+            <td>
+              M = <span class="frac"><span>wt</span><span>Fw &times; V<sub>L</sub></span></span>
+              <span class="pipe">|</span>
+              S = M &times; Fw
+              <span class="pipe">|</span>
+              N = M &times; n
+              <span class="pipe">|</span>
+              eq.wt = <span class="frac"><span>Fw</span><span>n</span></span>
+              <span class="pipe">|</span>
+              ppm = M &times; Fw &times; 10<sup>3</sup>
+              <span class="pipe">|</span>
+              ppb = ppm &times; 10<sup>3</sup><br>
+              (M &times; V)<sub>1</sub> = (M &times; V)<sub>2</sub>
+              <span class="pipe">|</span>
+              M = <span class="frac"><span>d &times; % &times; 10<sup>3</sup></span><span>Fw</span></span>
+              <span class="pipe">|</span>
+              <span class="frac"><span>M<sub>1</sub>V<sub>1</sub></span><span>n<sub>1</sub></span></span> = <span class="frac"><span>M<sub>2</sub>V<sub>2</sub></span><span>n<sub>2</sub></span></span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="page-footer">
+      <div>مراجعة الكيمياء التحليلية (<span class="ltr">Analytical Chemistry Revision</span>) &mdash; إعداد: <span class="ltr">Rahma Khaled</span></div>
+      <div class="ltr">Page 13 of 14</div>
+    </div>
+  </div>
+
+  <!-- PAGE 14 OF 14 -->
+  <div class="page">
+    <div class="content">
+      <table class="formulas-table">
+        <thead>
+          <tr>
+            <th>الفصل (<span class="ltr">Chapter</span>)</th>
+            <th>أهم القوانين والعلاقات الرياضية (<span class="ltr">Key Formulas</span>)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Ch 2: Acid-Base Equilibria</td>
+            <td>
+              pH = &minus;log[H<sup>+</sup>]
+              <span class="pipe">|</span>
+              pOH = &minus;log[OH<sup>&minus;</sup>]
+              <span class="pipe">|</span>
+              pH + pOH = 14
+              <span class="pipe">|</span>
+              K<sub>w</sub> = K<sub>a</sub> &times; K<sub>b</sub> = 10<sup>&minus;14</sup><br>
+              Weak Acid/Base: x = <span class="sqrt">&radic;<span class="sqrt-radicand">K &times; C</span></span>
+              <span class="pipe">|</span>
+              Buffer: pH = pK<sub>a</sub> + log <span class="frac"><span>[Salt]</span><span>[Acid]</span></span>
+              <span class="pipe">|</span>
+              pOH = pK<sub>b</sub> + log <span class="frac"><span>[Salt]</span><span>[Base]</span></span>
+            </td>
+          </tr>
+          <tr>
+            <td>Ch 3: Acid-Base Titration</td>
+            <td>
+              pH = pK<sub>In</sub> + log <span class="frac"><span>[In<sup>&minus;</sup>]</span><span>[HIn]</span></span> (Range: pK<sub>In</sub> &plusmn; 1)
+              <span class="pipe">|</span>
+              Ph.Ph [8.0&ndash;10.0]
+              <span class="pipe">|</span>
+              M.O [3.1&ndash;4.4]<br>
+              Back Titration: (MV)<sub>total</sub> = (MV)<sub>analyte</sub> + (MV)<sub>excess</sub>
+              <span class="pipe">|</span>
+              Kjeldahl: (MV)<sub>H<sub>2</sub>SO<sub>4</sub></sub> = <span class="frac"><span>1</span><span>2</span></span> (MV)<sub>NH<sub>3</sub></sub>
+            </td>
+          </tr>
+          <tr>
+            <td>Ch 4: Complexometric</td>
+            <td>
+              Direct: (MV)<sub>EDTA</sub> = (MV)<sub>Metal</sub>
+              <span class="pipe">|</span>
+              Back: (MV)<sub>EDTA</sub> = (MV)<sub>Ca<sup>2+</sup></sub> + (MV)<sub>Mg<sup>2+</sup></sub><br>
+              Replacement: (MV)<sub>Ca<sup>2+</sup></sub> = (MV)<sub>Mg<sup>2+</sup></sub> = (MV)<sub>EDTA</sub>
+            </td>
+          </tr>
+          <tr>
+            <td>Ch 5: Precipitation &amp; Redox</td>
+            <td>
+              Mohr: (MV)<sub>Ag<sup>+</sup></sub> = (MV)<sub>Cl<sup>&minus;</sup></sub>
+              <span class="pipe">|</span>
+              Volhard: (MV)<sub>Ag<sup>+</sup></sub> = (MV)<sub>Cl<sup>&minus;</sup></sub> + (MV)<sub>SCN<sup>&minus;</sup></sub><br>
+              Dichromate: <span class="frac"><span>1</span><span>6</span></span> (MV)<sub>Fe<sup>2+</sup></sub> = (MV)<sub>Cr<sub>2</sub>O<sub>7</sub><sup>2&minus;</sup></sub>
+              <span class="pipe">|</span>
+              Permanganate: <span class="frac"><span>1</span><span>3</span></span> (MV)<sub>C<sub>2</sub>O<sub>4</sub><sup>2&minus;</sup></sub> = <span class="frac"><span>1</span><span>2</span></span> (MV)<sub>MnO<sub>4</sub><sup>&minus;</sup></sub>
+            </td>
+          </tr>
+          <tr>
+            <td>Part 2: Gravimetric Analysis</td>
+            <td>
+              RSS = <span class="frac"><span>Q &minus; S</span><span>S</span></span>
+              <span class="pipe">|</span>
+              GF = <span class="frac"><span>a</span><span>b</span></span> &times; <span class="frac"><span>Fw<sub>analyte</sub></span><span>Fw<sub>ppt</sub></span></span>
+              <span class="pipe">|</span>
+              wt<sub>analyte</sub> = wt<sub>ppt</sub> &times; GF
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="page-footer">
+      <div>مراجعة الكيمياء التحليلية (<span class="ltr">Analytical Chemistry Revision</span>) &mdash; إعداد: <span class="ltr">Rahma Khaled</span></div>
+      <div class="ltr">Page 14 of 14</div>
+    </div>
+  </div>
+
+</body>
+</html>
